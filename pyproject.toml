@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phone-agent"
+version = "0.1.0"
+description = "Control Antigravity and your desktop remotely over GSM phone calls and SMS using an unrooted Android phone + AvalAI (Linux & Windows)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.60.0",
+    "python-dotenv>=1.0.0",
+    "sounddevice>=0.5.0; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+audio = [
+    "sounddevice>=0.5.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+phone-agent = "phone_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phone_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
